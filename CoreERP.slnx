@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="CoreERP.Business/CoreERP.Business.csproj" />
+  <Project Path="CoreERP.DataAccess/CoreERP.DataAccess.csproj" />
+  <Project Path="CoreERP.Entity/CoreERP.Entity.csproj" />
+  <Project Path="CoreERP.WebAPI/CoreERP.WebAPI.csproj" />
+</Solution>
