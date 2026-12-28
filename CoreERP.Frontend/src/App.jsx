@@ -9,6 +9,11 @@ import {
   Layers,
 } from 'lucide-react';
 import DashboardPage from './pages/DashboardPage';
+import ProductsPage from './pages/ProductsPage';
+import AccountsPage from './pages/AccountsPage';
+import WarehousesPage from './pages/WarehousesPage';
+import StocksPage from './pages/StocksPage';
+import OrdersPage from './pages/OrdersPage';
 
 const menuItems = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -27,6 +32,16 @@ export default function App() {
     switch (activePage) {
       case 'dashboard':
         return <DashboardPage />;
+      case 'products':
+        return <ProductsPage />;
+      case 'accounts':
+        return <AccountsPage />;
+      case 'warehouses':
+        return <WarehousesPage />;
+      case 'stocks':
+        return <StocksPage />;
+      case 'orders':
+        return <OrdersPage />;
       default:
         return (
           <div className="rounded-xl border border-dashed border-zinc-300 bg-white p-10 text-center shadow-sm">
