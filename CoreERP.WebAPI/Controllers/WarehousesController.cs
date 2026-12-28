@@ -1,5 +1,6 @@
 ﻿using CoreERP.Business.Abstract;
 using CoreERP.Business.DTOs.WarehouseDtos;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,6 +8,7 @@ namespace CoreERP.WebAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class WarehousesController : ControllerBase
     {
         private readonly IWarehouseService _warehouseService;
@@ -31,12 +33,14 @@ namespace CoreERP.WebAPI.Controllers
             return Ok(value);
         }
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> CreateWarehouse(CreateWarehouseDto dto)
         {
             await _warehouseService.TCreateAsync(dto);
             return Ok("Depo başarılı bir şekilde eklenmiştir!");
         }
         [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> UpdateWarehouse(int id, UpdateWarehouseDto dto)
         {
             var value = await _warehouseService.TUpdateAsync(id, dto);
@@ -46,6 +50,7 @@ namespace CoreERP.WebAPI.Controllers
             return Ok("Depo başarılı bir şekilde güncellenmiştir!");
         }
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteWarehouse(int id)
         {
             var value = await _warehouseService.TDeleteAsync(id);

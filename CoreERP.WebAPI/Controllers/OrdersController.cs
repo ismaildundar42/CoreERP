@@ -1,6 +1,7 @@
 ﻿using CoreERP.Business.Abstract;
 using CoreERP.Business.DTOs.OrderDtos;
 using CoreERP.DataAccess.UnitOfWork;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -8,6 +9,7 @@ namespace CoreERP.WebAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class OrdersController : ControllerBase
     {
         private readonly IOrderService _orderService;
@@ -41,6 +43,7 @@ namespace CoreERP.WebAPI.Controllers
             return Ok("Sipariş başarılı bir şekilde oluşturuldu!");
         }
         [HttpPut("{id}/status/{orderStatusId}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> UpdateOrderStatus(int id, int orderStatusId)
         {
             var value = await _orderService.TUpdateStatusAsync(id, orderStatusId);

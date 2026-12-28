@@ -28,7 +28,9 @@ namespace CoreERP.DataAccess.Context
         public DbSet<Order> Orders  { get; set; }
         public DbSet<OrderItem> OrderItems  { get; set; }
 
-
+        // Kimlik / Yetki Tabloları
+        public DbSet<Role> Roles { get; set; }
+        public DbSet<User> Users { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             // --- LOOKUP TABLOLARI ---
@@ -186,6 +188,33 @@ namespace CoreERP.DataAccess.Context
                 entity.HasOne(x => x.Product)
                       .WithMany(x => x.OrderItems)
                       .HasForeignKey(x => x.ProductId)
+                      .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            // --- KİMLİK / YETKİ TABLOLARI ---
+            modelBuilder.Entity<Role>(entity =>
+            {
+                entity.HasKey(x => x.RoleId);
+                entity.Property(x => x.Name).IsRequired().HasMaxLength(50);
+
+                entity.HasData(
+                    new Role { RoleId = 1, Name = "Admin" },
+                    new Role { RoleId = 2, Name = "User" }
+                );
+            });
+
+            modelBuilder.Entity<User>(entity =>
+            {
+                entity.HasKey(x => x.UserId);
+                entity.Property(x => x.FullName).IsRequired().HasMaxLength(100);
+                entity.Property(x => x.Email).IsRequired().HasMaxLength(150);
+                entity.Property(x => x.PasswordHash).IsRequired().HasMaxLength(250);
+
+                entity.HasIndex(x => x.Email).IsUnique();
+
+                entity.HasOne(x => x.Role)
+                      .WithMany(x => x.Users)
+                      .HasForeignKey(x => x.RoleId)
                       .OnDelete(DeleteBehavior.Restrict);
             });
         }

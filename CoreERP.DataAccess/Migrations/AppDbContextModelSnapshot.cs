@@ -246,6 +246,36 @@ namespace CoreERP.DataAccess.Migrations
                     b.ToTable("Products");
                 });
 
+            modelBuilder.Entity("CoreERP.Entity.Entities.Role", b =>
+                {
+                    b.Property<int>("RoleId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("RoleId"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("RoleId");
+
+                    b.ToTable("Roles");
+
+                    b.HasData(
+                        new
+                        {
+                            RoleId = 1,
+                            Name = "Admin"
+                        },
+                        new
+                        {
+                            RoleId = 2,
+                            Name = "User"
+                        });
+                });
+
             modelBuilder.Entity("CoreERP.Entity.Entities.StockBalance", b =>
                 {
                     b.Property<int>("StockBalanceId")
@@ -368,6 +398,48 @@ namespace CoreERP.DataAccess.Migrations
                             IsIncoming = false,
                             Name = "Sayım Eksiği"
                         });
+                });
+
+            modelBuilder.Entity("CoreERP.Entity.Entities.User", b =>
+                {
+                    b.Property<int>("UserId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UserId"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<int>("RoleId")
+                        .HasColumnType("int");
+
+                    b.HasKey("UserId");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("Users");
                 });
 
             modelBuilder.Entity("CoreERP.Entity.Entities.Warehouse", b =>
@@ -508,6 +580,17 @@ namespace CoreERP.DataAccess.Migrations
                     b.Navigation("Warehouse");
                 });
 
+            modelBuilder.Entity("CoreERP.Entity.Entities.User", b =>
+                {
+                    b.HasOne("CoreERP.Entity.Entities.Role", "Role")
+                        .WithMany("Users")
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Role");
+                });
+
             modelBuilder.Entity("CoreERP.Entity.Entities.Account", b =>
                 {
                     b.Navigation("Orders");
@@ -537,6 +620,11 @@ namespace CoreERP.DataAccess.Migrations
                     b.Navigation("StockBalances");
 
                     b.Navigation("StockMovements");
+                });
+
+            modelBuilder.Entity("CoreERP.Entity.Entities.Role", b =>
+                {
+                    b.Navigation("Users");
                 });
 
             modelBuilder.Entity("CoreERP.Entity.Entities.StockMovementType", b =>

@@ -1,0 +1,14 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace CoreERP.Entity.Entities
+{
+    public class Role
+    {
+        public int RoleId { get; set; }
+        public string Name { get; set; } = string.Empty;
+
+        public ICollection<User> Users { get; set; } = new List<User>();
+    }
+}

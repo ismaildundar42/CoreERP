@@ -1,5 +1,6 @@
 using CoreERP.Business.Abstract;
 using CoreERP.Business.DTOs.StockDtos;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,6 +8,7 @@ namespace CoreERP.WebAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class StocksController : ControllerBase
     {
         private readonly IStockService _stockService;
@@ -28,6 +30,7 @@ namespace CoreERP.WebAPI.Controllers
             return Ok(value);
         }
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> CreateMovements(CreateStockMovementDto dto)
         {
             var value = await _stockService.TCreateMovementAsync(dto);
