@@ -15,6 +15,9 @@ builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<IWarehouseService, WarehouseService>();
 builder.Services.AddScoped<ILookupService, LookupService>();
 
+builder.Services.AddSingleton(new DapperContext(builder.Configuration.GetConnectionString("DefaultConnection")!));
+builder.Services.AddScoped<IReportService, ReportService>();
+
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
