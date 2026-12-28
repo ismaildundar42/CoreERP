@@ -164,13 +164,60 @@ namespace CoreERP.Business.Concrete
 
         public async Task<string?> TUpdateStatusAsync(int id, int orderStatusId)
         {
-            var order = await _unitOfWork.Repository<Order>().GetByIdAsync(id);
+            var order = await _unitOfWork.Repository<Order>()
+                .Query()
+                .Include(x => x.Items)
+                .FirstOrDefaultAsync(x => x.OrderId == id);
+
             if (order is null)
                 return "Sipariş bulunamadı.";
 
             var status = await _unitOfWork.Repository<OrderStatus>().GetByIdAsync(orderStatusId);
             if (status is null)
                 return "Sipariş durumu bulunamadı.";
+
+            // Zaten iptal edilmiş sipariş tekrar değiştirilemez (çift stok iadesini önler)
+            if (order.OrderStatusId == 4)
+                return "İptal edilmiş bir siparişin durumu değiştirilemez.";
+
+            // Yeni durum "İptal" (4) ise satırlardaki stokları depoya geri iade et
+            if (orderStatusId == 4)
+            {
+                foreach (var item in order.Items)
+                {
+                    var balance = await _unitOfWork.Repository<StockBalance>()
+                        .Query()
+                        .FirstOrDefaultAsync(x => x.ProductId == item.ProductId && x.WarehouseId == order.WarehouseId);
+
+                    if (balance is null)
+                    {
+                        balance = new StockBalance
+                        {
+                            ProductId = item.ProductId,
+                            WarehouseId = order.WarehouseId,
+                            Quantity = item.Quantity
+                        };
+                        await _unitOfWork.Repository<StockBalance>().AddAsync(balance);
+                    }
+                    else
+                    {
+                        balance.Quantity += item.Quantity;
+                        _unitOfWork.Repository<StockBalance>().Update(balance);
+                    }
+
+                    var movement = new StockMovement
+                    {
+                        ProductId = item.ProductId,
+                        WarehouseId = order.WarehouseId,
+                        StockMovementTypeId = 1, // Giriş (IsIncoming = true)
+                        OrderId = order.OrderId,
+                        Quantity = item.Quantity,
+                        Description = $"{order.OrderNumber} siparişi iptal iadesi"
+                    };
+
+                    await _unitOfWork.Repository<StockMovement>().AddAsync(movement);
+                }
+            }
 
             order.OrderStatusId = orderStatusId;
             _unitOfWork.Repository<Order>().Update(order);
