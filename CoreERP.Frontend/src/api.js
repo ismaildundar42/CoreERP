@@ -1,12 +1,36 @@
 const BASE_URL = '/api';
 
+export function getStoredAuth() {
+  try {
+    const raw = localStorage.getItem('coreerp_auth');
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function setStoredAuth(auth) {
+  if (auth) {
+    localStorage.setItem('coreerp_auth', JSON.stringify(auth));
+  } else {
+    localStorage.removeItem('coreerp_auth');
+  }
+}
+
 async function request(path, options = {}) {
+  const auth = getStoredAuth();
+  const headers = {
+    'Content-Type': 'application/json',
+    ...options.headers,
+  };
+
+  if (auth?.token) {
+    headers['Authorization'] = `Bearer ${auth.token}`;
+  }
+
   const response = await fetch(`${BASE_URL}${path}`, {
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
     ...options,
+    headers,
   });
 
   const text = await response.text();
@@ -29,6 +53,10 @@ async function request(path, options = {}) {
 }
 
 export const api = {
+  // Auth
+  login: (body) => request('/Auths/login', { method: 'POST', body: JSON.stringify(body) }),
+  register: (body) => request('/Auths/register', { method: 'POST', body: JSON.stringify(body) }),
+
   // Lookups
   getAccountTypes: () => request('/Lookups/GetAccountTypes'),
   getStockMovementTypes: () => request('/Lookups/GetStockMovementTypes'),

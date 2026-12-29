@@ -7,7 +7,10 @@ import {
   Boxes,
   ShoppingCart,
   Layers,
+  LogOut,
 } from 'lucide-react';
+import { getStoredAuth, setStoredAuth } from './api';
+import LoginPage from './pages/LoginPage';
 import DashboardPage from './pages/DashboardPage';
 import ProductsPage from './pages/ProductsPage';
 import AccountsPage from './pages/AccountsPage';
@@ -25,8 +28,19 @@ const menuItems = [
 ];
 
 export default function App() {
+  const [auth, setAuth] = useState(() => getStoredAuth());
   const [activePage, setActivePage] = useState('dashboard');
   const currentItem = menuItems.find((x) => x.id === activePage);
+
+  if (!auth?.token) {
+    return <LoginPage onLogin={setAuth} />;
+  }
+
+  function handleLogout() {
+    setStoredAuth(null);
+    setAuth(null);
+    setActivePage('dashboard');
+  }
 
   function renderPage() {
     switch (activePage) {
@@ -97,10 +111,28 @@ export default function App() {
         {/* Üst Çubuk */}
         <header className="flex items-center justify-between border-b border-zinc-200 bg-white px-8 py-4 shadow-xs">
           <span className="text-sm font-semibold text-zinc-800">{currentItem?.label}</span>
-          <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            API Bağlı
-          </span>
+          <div className="flex items-center gap-3">
+            <div className="text-right">
+              <p className="text-xs font-semibold text-zinc-800">{auth.fullName}</p>
+              <p className="text-[11px] text-zinc-500">{auth.email}</p>
+            </div>
+            <span
+              className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                auth.roleName === 'Admin'
+                  ? 'bg-blue-50 text-blue-700 ring-1 ring-blue-200'
+                  : 'bg-zinc-100 text-zinc-600 ring-1 ring-zinc-200'
+              }`}
+            >
+              {auth.roleName}
+            </span>
+            <button
+              onClick={handleLogout}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-600 hover:bg-red-50 hover:text-red-600"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              Çıkış
+            </button>
+          </div>
         </header>
 
         {/* Ana İçerik */}
