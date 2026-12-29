@@ -31,24 +31,24 @@ Stok, cari, depo, sipariş yönetimi, Dapper raporlama ve rol bazlı JWT yetkile
 > Görselleri `docs/screenshots/` klasörüne aşağıdaki dosya adlarıyla kaydettiğinde README üzerinde otomatik görünecektir.
 
 ### Giriş Ekranı (JWT Auth)
-![Giriş Ekranı](docs/screenshots/login.png)
-<!-- Buraya: Login / Kayıt Ol ekranının kırpılmış görüntüsünü koy -->
+<img width="1920" height="1030" alt="image" src="https://github.com/user-attachments/assets/3df1c70f-17df-417a-af73-3eac8360861b" />
+
 
 ### Dashboard (Dapper Raporları)
-![Dashboard](docs/screenshots/dashboard.png)
-<!-- Buraya: Antrasit sidebar + 4 özet kart + stok/satış tablolarının göründüğü Dashboard görüntüsünü koy -->
+<img width="1920" height="1035" alt="image" src="https://github.com/user-attachments/assets/6a3e98cc-7706-4dfd-9b63-33e4324db224" />
+
 
 ### Stok Yönetimi
-![Stok Yönetimi](docs/screenshots/stocks.png)
-<!-- Buraya: Anlık Stok Bakiyeleri ve Giriş/Çıkış rozetli Hareket Geçmişi görüntüsünü koy -->
+<img width="1920" height="1029" alt="image" src="https://github.com/user-attachments/assets/37665bf1-f9d7-45da-8f27-5555f24c71ec" />
+
 
 ### Siparişler
-![Siparişler](docs/screenshots/orders.png)
-<!-- Buraya: Sipariş kartı, ürün satırları ve durum değiştirme dropdown'ının göründüğü görüntüyü koy -->
+<img width="1920" height="1029" alt="image" src="https://github.com/user-attachments/assets/9375196d-b079-4bf8-b8d0-3d1f81fd9716" />
+
 
 ### Swagger UI (JWT Authorize & Endpoint'ler)
-![Swagger UI](docs/screenshots/swagger.png)
-<!-- Buraya: Swagger'da kilit simgeleri ve endpoint listesinin göründüğü görüntüyü koy -->
+<img width="1920" height="1030" alt="image" src="https://github.com/user-attachments/assets/5f3488ec-5ca8-49ed-bc12-0fb53d70817c" />
+
 
 ---
 
