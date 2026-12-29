@@ -1,6 +1,28 @@
+<div align="center">
+
 # CoreERP
 
-4 katmanlı (N-Tier) **.NET 10 Web API** ve **React (Vite + Tailwind)** ile geliştirilmiş; stok, cari, depo, sipariş, raporlama ve rol bazlı yetkilendirme (JWT + RBAC) özelliklerini barındıran sade ve anlaşılır bir ERP uygulaması.
+**4 Katmanlı (N-Tier) .NET 10 Web API & React ERP Sistemi**
+
+Stok, cari, depo, sipariş yönetimi, Dapper raporlama ve rol bazlı JWT yetkilendirme (`Admin` / `User`) özelliklerini sade ve anlaşılır bir mimaride birleştirir.
+
+<p>
+  <img src="https://img.shields.io/badge/.NET_10-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET 10" />
+  <img src="https://img.shields.io/badge/EF_Core_10-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="EF Core 10" />
+  <img src="https://img.shields.io/badge/Dapper-0078D4?style=for-the-badge&logo=databricks&logoColor=white" alt="Dapper" />
+  <img src="https://img.shields.io/badge/MSSQL-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" alt="MSSQL" />
+  <img src="https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white" alt="JWT" />
+</p>
+<p>
+  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=black" alt="Swagger" />
+</p>
+
+[Ekran Görüntüleri](#ekran-görüntüleri) · [Mimari](#mimari-yapı) · [API Endpoint'leri](#api-endpointleri) · [Kurulum](#kurulum-ve-çalıştırma)
+
+</div>
 
 ---
 
